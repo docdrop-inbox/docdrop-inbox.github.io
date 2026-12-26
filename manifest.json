@@ -1,6 +1,6 @@
 {
-  "name": "費用核銷單",
-  "short_name": "費用核銷",
+  "name": "DocDrop",
+  "short_name": "DocDrop",
   "start_url": "./",
   "display": "standalone",
   "background_color": "#F1F5FA",
