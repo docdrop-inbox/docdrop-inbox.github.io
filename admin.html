@@ -15,7 +15,7 @@ iframe{position:fixed;inset:0;width:100%;height:100%;height:100dvh;border:0;disp
 <body>
 <script>
 // 後台專用部署（執行身分：我、存取：只有我自己）。用 docdrop 的 Google 帳號開，不用打密碼。
-var ADMIN_EXEC = '';
+var ADMIN_EXEC = 'https://script.google.com/macros/s/AKfycbzYbHqjE7NyxTJCZ3pvOiDNpv_NAmvl7QlmTUppFG3PIFr7eYaX8JtmTeIoSXax13WS/exec';
 // 同仁用的部署（備用：管理密碼登入）
 var PUBLIC_EXEC = 'https://script.google.com/macros/s/AKfycbzRqoTm6DTwNC7AVoLQjMgYtEf5vmIWI9ylEg9-vwdgZ4mwWqxe77v-IYW3cCTOcGmp/exec';
 if (ADMIN_EXEC && !/[?&]pw=1/.test(location.search)) {
