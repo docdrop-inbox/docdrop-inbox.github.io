@@ -2,29 +2,18 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
-<meta name="theme-color" content="#F1F5FA">
-<link rel="icon" href="icon-192.png">
-<title>DocDrop 後台</title>
-<style>
-html,body{margin:0;padding:0;height:100%;background:#F1F5FA;overflow:hidden}
-iframe{position:fixed;inset:0;width:100%;height:100%;height:100dvh;border:0;display:block;background:#F1F5FA}
-</style>
-</head>
-<body>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DocDrop</title>
 <script>
-// 後台專用部署（執行身分：我、存取：只有我自己）。用 docdrop 的 Google 帳號開，不用打密碼。
-var ADMIN_EXEC = 'https://script.google.com/macros/s/AKfycbzYbHqjE7NyxTJCZ3pvOiDNpv_NAmvl7QlmTUppFG3PIFr7eYaX8JtmTeIoSXax13WS/exec';
-// 同仁用的部署（備用：管理密碼登入）
-var PUBLIC_EXEC = 'https://script.google.com/macros/s/AKfycbzRqoTm6DTwNC7AVoLQjMgYtEf5vmIWI9ylEg9-vwdgZ4mwWqxe77v-IYW3cCTOcGmp/exec';
-if (ADMIN_EXEC && !/[?&]pw=1/.test(location.search)) {
-  location.replace(ADMIN_EXEC + '?admin=1');
-} else {
-  var f = document.createElement('iframe');
-  f.title = 'DocDrop 後台'; f.allow = 'clipboard-write'; f.src = PUBLIC_EXEC + '?admin=1';
-  document.body.appendChild(f);
-}
+// DocDrop 搬家了：帶著公司代碼轉到新網址
+(function () {
+  var NEW = 'https://docdrop.pages.dev/', q = new URLSearchParams(location.search), c = q.get('code') || q.get('c');
+  if (!c) { try { c = (JSON.parse(localStorage.getItem('expense-login')) || {}).c || ''; } catch (e) { } }
+  location.replace(NEW + (c ? '?code=' + encodeURIComponent(c) : ''));
+})();
 </script>
-</body>
+<meta http-equiv="refresh" content="1; url=https://docdrop.pages.dev/">
+</head>
+<body style="font-family:sans-serif;text-align:center;padding-top:40px;color:#0F172A">DocDrop 換新網址了，正在幫您轉過去…<br><a href="https://docdrop.pages.dev/">沒有自動轉過去請按這裡</a></body>
 </html>
